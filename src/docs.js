@@ -37,6 +37,8 @@ const KP_CSS = `
 @media print{.kp{padding:0;max-width:none}}
 `;
 const NUM_LOC = {pl: 'pl-PL', en: 'en-GB', ua: 'uk-UA', ru: 'ru-RU'};
+const kpMoneyPl = (n, lg) => kpMoney(n, lg);
+function kpMoneyUah(n, lang) { return (Math.round((+n || 0) * P.UAH_PER_PLN / 100) * 100).toLocaleString(NUM_LOC[lang] || 'uk-UA').replace(/\s/g, ' ') + ' ₴'; }
 function kpMoney(n, lang) { return Math.round(+n || 0).toLocaleString(NUM_LOC[lang] || 'pl-PL').replace(/\s/g, ' ') + ' zł'; }
 function kpDate(s, lang) { const d = parseYmd(s); try { return d.toLocaleDateString(NUM_LOC[lang] || 'pl-PL', {day: 'numeric', month: 'long', year: 'numeric'}); } catch (_) { return s; } }
 
@@ -44,6 +46,8 @@ function buildKp(o) {
   // o: {lead, name, city, address, pk: [ids], lang, note, number, date}
   const L = P.KP[o.lang] || P.KP.pl, lang = o.lang;
   const l = o.lead || null;
+  // Для лида из Украины суммы в гривнах, остальным — в злотых.
+  const kpMoney = (n, lg) => (l && countryOf(l) === 'UA') ? kpMoneyUah(n, lg) : kpMoneyPl(n, lg);
   const pr = CFG.profile;
   const issues = l ? tagsOf(l).map(t => P.TAGS[t].d && P.TAGS[t].d[lang]).filter(Boolean) : [];
   const pks = (o.pk || []).map(pkById).filter(Boolean);

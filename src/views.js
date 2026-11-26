@@ -234,7 +234,7 @@ function drPitch(l) {
     ${sayBox('Вход · ' + op.t, fill(op[lang], l, lang), 'dp-open')}
     ${diag.length ? sayBox('Проблема одной фразой', diag[0], 'dp-diag', diag.length > 1 ? `<p class="muted" style="font-size:13.5px">Ещё: ${esc(diag.slice(1).join(' '))}</p>` : '') : '<div class="say"><header><b>Проблема</b></header><p class="muted">Теги не отмечены. Отметь во вкладке «Обзор», что видно в карточке Google, и здесь появится фраза.</p></div>'}
     ${c ? `<div class="say"><header><b>Что показать на телефоне</b></header><p>${caseLink(c)}</p><p class="muted" style="font-size:13.5px">${esc(c.d.ru)}</p><p style="font-size:13.5px">Или открой <button type="button" class="btn small" data-act="go-demo" data-id="${esc(l.id)}">демо их сайта</button></p></div>` : ''}
-    <div class="say"><header><b>Что предложить</b></header><ul class="rows">${pks.map(p => { const pc = priceOf(p); return `<li class="row"><div class="main"><b>${esc(p.n.ru)}</b><div class="s">${esc(p.d.ru)}</div></div><span class="mono nowrap" style="font-size:13px">от ${fmtZl(pc.from)}${p.unit === 'month' ? '/мес' : ''}</span></li>`; }).join('')}</ul></div>
+    <div class="say"><header><b>Что предложить</b></header><ul class="rows">${pks.map(p => { const pc = priceOf(p); return `<li class="row"><div class="main"><b>${esc(p.n.ru)}</b><div class="s">${esc(p.d.ru)}</div></div><span class="mono nowrap" style="font-size:13px">от ${moneyFor(pc.from, l)}${p.unit === 'month' ? '/мес' : ''}</span></li>`; }).join('')}</ul></div>
     <div class="dr-sec"><h3>Скорее всего услышишь</h3>${objDetails(objKeys, l, lang, 'dpo')}</div>
     <div class="dr-sec"><h3>По ходу разговора</h3>${['absent', 'close', 'consent'].map(k => sayBox(P.LINES[k].t, fill(P.LINES[k][lang], l, lang), 'dpl-' + k)).join('')}</div>
     ${aiBox('lead-' + l.id, 'Свой заход от Claude', 'Claude соберёт вход в разговор по данным этой карточки и подскажет, чем закончить визит.', '')}`;
@@ -427,7 +427,7 @@ V.offer = () => {
   const k = S.kp, l = leadById(k.lead);
   if (!Array.isArray(k.pk)) k.pk = l ? leadPk(l) : ['menu'];
   const head = `<div class="vh"><div><h1>КП</h1><p class="sub">Предложение на языке владельца: что не так сейчас, что сделать, сколько стоит и примеры работ. Скачай и распечатай или покажи с телефона.</p></div></div>`;
-  const pkList = P.PACKAGES.map(p => { const pc = priceOf(p); return `<label class="pk-item"><input type="checkbox" data-ch="kp-pk" value="${p.id}"${k.pk.includes(p.id) ? ' checked' : ''}><span><b>${esc(p.n.ru)}</b><small>${esc(p.d.ru)}</small></span><span class="p">от ${fmtZl(pc.from)}${p.unit === 'month' ? '/мес' : ''}</span></label>`; }).join('');
+  const pkList = P.PACKAGES.map(p => { const pc = priceOf(p); return `<label class="pk-item"><input type="checkbox" data-ch="kp-pk" value="${p.id}"${k.pk.includes(p.id) ? ' checked' : ''}><span><b>${esc(p.n.ru)}</b><small>${esc(p.d.ru)}</small></span><span class="p">от ${moneyFor(pc.from, leadById(k.lead))}${p.unit === 'month' ? '/мес' : ''}</span></label>`; }).join('');
   const left = `<div class="side-form">
     <label class="field"><span>Для кого</span><select id="kp-lead" data-ch="kp-lead">${leadOptions(k.lead, '— без лида, впишу сам —')}</select></label>
     ${l ? '' : `<label class="field"><span>Название заведения или фирмы</span><input id="kp-manual" data-bind="kp.manual" data-in="kp-upd" value="${esc(k.manual)}" autocomplete="off"></label>`}

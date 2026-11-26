@@ -55,6 +55,9 @@ function rel(s) {
   return fmtD(s);
 }
 const fmtN = n => Math.round(+n || 0).toLocaleString('ru-RU');
+// Цены для лидов из Украины: гривны по P.UAH_PER_PLN, округление до сотни.
+const fmtUah = n => fmtN(Math.round((+n || 0) * P.UAH_PER_PLN / 100) * 100) + ' ₴';
+const moneyFor = (n, l) => (l && countryOf(l) === 'UA') ? fmtUah(n) : fmtZl(n);
 const fmtZl = n => fmtN(n) + ' zł';
 const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'lead';
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[^a-zа-яё0-9]+/gi, ' ').trim();
