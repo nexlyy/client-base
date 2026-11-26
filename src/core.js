@@ -70,7 +70,7 @@ const S = {
   got: {leads: false, acts: false, outings: false, settings: false},
   leads: [], acts: [], outings: [], setDoc: null, setExists: false,
   view: '',
-  f: Object.assign({q: '', seg: '', st: '', city: '', tag: '', call: '', sort: 'score', mode: 'list'}, lsGet('filters', {}), {q: ''}),
+  f: Object.assign({q: '', seg: '', st: '', city: '', country: '', tag: '', call: '', sort: 'score', mode: 'list'}, lsGet('filters', {}), {q: ''}),
   dr: {id: null, tab: 'over', del: false, actDel: null, last: null},
   form: {type: 'visit', text: '', date: '', res: 'reached'},
   nf: {name: '', cat: '', kind: '', seg: 'horeca', city: 'Katowice', address: '', rating: '', site: '', maps: '', lang: false, extra: [], dupOk: false},
@@ -95,7 +95,9 @@ const tagsOf = l => Array.isArray(l && l.tags) ? l.tags.filter(t => P.TAGS[t]) :
 const segOf = l => (l && P.SEG[l.segment]) ? l.segment : 'other';
 const leadById = id => S.leads.find(l => l.id === id) || null;
 const isActive = l => !['won', 'lost'].includes(stOf(l));
-const cityObj = c => { const n = norm(c); return P.CITIES.find(x => norm(x.n) === n || x.id === n) || null; };
+const cityObj = c => { const n = norm(c); return P.CITIES.concat(P.CITIES_UA).find(x => norm(x.n) === n || x.id === n) || null; };
+// Страна лида: по городу. Всё, что не в списках (Kraków, Warszawa), — Польша.
+const countryOf = l => { const c = l ? cityObj(l.city) : null; return c && c.country || 'PL'; };
 function parseRating(r) {
   const s = String(r || '');
   const m = s.match(/(\d+[.,]\d+|\d+)/);

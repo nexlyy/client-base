@@ -1,7 +1,7 @@
 // обработчики
 const ACT = {}, CH = {}, IN = {}, FORM = {};
 const DR0 = () => ({id: null, tab: 'over', del: false, actDel: null, last: null, lang: null});
-const lsFilters = () => lsSet('filters', {seg: S.f.seg, st: S.f.st, city: S.f.city, tag: S.f.tag, call: S.f.call, sort: S.f.sort, mode: S.f.mode});
+const lsFilters = () => lsSet('filters', {seg: S.f.seg, st: S.f.st, city: S.f.city, country: S.f.country, tag: S.f.tag, call: S.f.call, sort: S.f.sort, mode: S.f.mode});
 const go = v => { if (location.hash === '#' + v) route(); else location.hash = v; };
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const pkOrder = id => P.PACKAGES.findIndex(p => p.id === id);

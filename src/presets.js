@@ -209,6 +209,16 @@ P.CITIES = [
   {id: 'siemianowice', n: 'Siemianowice Śląskie', loc: 'w Siemianowicach Śląskich'}
 ];
 
+// Украина: отдельный список, в «Охоте» не участвует (там польские запросы Google Maps).
+P.CITIES_UA = [
+  {id: 'kyiv', n: 'Київ', loc: 'у Києві', country: 'UA'},
+  {id: 'kharkiv', n: 'Харків', loc: 'у Харкові', country: 'UA'},
+  {id: 'odesa', n: 'Одеса', loc: 'в Одесі', country: 'UA'},
+  {id: 'dnipro', n: 'Дніпро', loc: 'у Дніпрі', country: 'UA'},
+  {id: 'lviv', n: 'Львів', loc: 'у Львові', country: 'UA'},
+  {id: 'zaporizhzhia', n: 'Запоріжжя', loc: 'у Запоріжжі', country: 'UA'}
+];
+
 // Категории для поиска в Google Maps: запрос, сегмент лида, стиль демо.
 P.CATS = [
   {id: 'azja', q: 'restauracja azjatycka', t: 'Азиатская кухня', seg: 'horeca', style: 'asian'},

@@ -4,7 +4,7 @@ const sayBox = (title, text, id, extra) => `<div class="say"><header><b>${esc(ti
 const segOptions = sel => Object.entries(P.SEG).map(([k, t]) => `<option value="${k}"${sel === k ? ' selected' : ''}>${esc(t)}</option>`).join('');
 const dis = () => canEdit() ? '' : ' disabled';
 const leadBtn = l => `<button type="button" class="t lnk" data-act="open" data-id="${esc(l.id)}">${esc(l.name || 'Без названия')}</button>`;
-const citiesDatalist = id => `<datalist id="${id}">${P.CITIES.map(c => `<option value="${esc(c.n)}">`).join('')}</datalist>`;
+const citiesDatalist = id => `<datalist id="${id}">${P.CITIES.concat(P.CITIES_UA).map(c => `<option value="${esc(c.n)}">`).join('')}</datalist>`;
 function eventsHtml() {
   const t = today();
   const ev = P.EVENTS.filter(e => e.date >= t);
@@ -66,6 +66,7 @@ function baseFiltered() {
     const st = stOf(l);
     if (f.st === 'active' ? !['contact', 'talk', 'offer'].includes(st) : (f.st && st !== f.st)) return false;
     if (f.seg && segOf(l) !== f.seg) return false;
+    if (f.country && countryOf(l) !== f.country) return false;
     if (f.city && norm(l.city) !== norm(f.city)) return false;
     if (f.tag && !tagsOf(l).includes(f.tag)) return false;
     if (f.call) { const c = callState(l); if (f.call === 'none' ? c : !c || c.last !== f.call) return false; }
@@ -125,6 +126,7 @@ V.base = () => {
   const tools = `<div class="tools">
     <input type="search" id="f-q" data-in="f-q" value="${esc(f.q)}" placeholder="Поиск: название, адрес, заметки" aria-label="Поиск по базе">
     ${sel('seg', 'Сегмент', '<option value="">Все сегменты</option>' + Object.entries(P.SEG).map(([k, t]) => `<option value="${k}"${f.seg === k ? ' selected' : ''}>${esc(t)}</option>`).join(''))}
+    ${sel('country', 'Страна', '<option value="">Все страны</option><option value="PL"' + (f.country === 'PL' ? ' selected' : '') + '>Польша</option><option value="UA"' + (f.country === 'UA' ? ' selected' : '') + '>Украина</option>')}
     ${sel('city', 'Город', '<option value="">Все города</option>' + cities.map(c => `<option value="${esc(c)}"${f.city === c ? ' selected' : ''}>${esc(c)}</option>`).join(''))}
     ${sel('tag', 'Тег', '<option value="">Любой тег</option>' + P.TAG_ORDER.map(t => `<option value="${t}"${f.tag === t ? ' selected' : ''}>${esc(P.TAGS[t].t)}</option>`).join(''))}
     ${sel('call', 'Звонки', P.CALL_FILTER.map(([k, t]) => `<option value="${k}"${f.call === k ? ' selected' : ''}>${esc(t)}</option>`).join(''))}
